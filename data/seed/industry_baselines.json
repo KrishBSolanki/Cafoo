@@ -1,0 +1,29 @@
+{
+  "hyperscale_tech": {
+    "description": "Large cloud/tech companies (Google, Microsoft, Amazon, Meta)",
+    "scope_2_range_mtco2e": [3.0, 30.0],
+    "energy_usage_gwh_range": [8000, 60000],
+    "typical_pue_range": [1.08, 1.35],
+    "typical_renewable_pct": [50, 100],
+    "yoy_growth_pct_typical": [5, 25],
+    "source": "CDP, Company Reports, IEA Data Centre Energy Report 2024"
+  },
+  "enterprise_tech": {
+    "description": "Mid-large tech companies (Salesforce, Oracle, SAP)",
+    "scope_2_range_mtco2e": [0.5, 5.0],
+    "energy_usage_gwh_range": [1000, 10000],
+    "typical_pue_range": [1.15, 1.50],
+    "typical_renewable_pct": [30, 100],
+    "yoy_growth_pct_typical": [3, 15],
+    "source": "CDP, Company Reports"
+  },
+  "indian_it": {
+    "description": "Indian IT services (TCS, Infosys, Wipro)",
+    "scope_2_range_mtco2e": [0.2, 2.0],
+    "energy_usage_gwh_range": [500, 5000],
+    "typical_pue_range": [1.30, 1.80],
+    "typical_renewable_pct": [20, 70],
+    "yoy_growth_pct_typical": [2, 10],
+    "source": "SEBI BRSR Reports, CDP India"
+  }
+}

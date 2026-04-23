@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CarbonEmit — Multi-Agent Carbon Intelligence System for estimating, monitoring, and auditing carbon footprint of global tech companies.">
+    <title>CarbonEmit — Carbon Intelligence Dashboard</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+</head>
+<body>
+
+<!-- Loading Overlay -->
+<div id="loading-overlay" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Running multi-agent analysis pipeline…</div>
+</div>
+
+<div class="app-container">
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header__logo">⚡ CarbonEmit</div>
+        <h1 class="header__title">Carbon Intelligence Dashboard</h1>
+        <p class="header__subtitle">
+            Multi-agent system that discovers, estimates, validates, and audits carbon emissions of global tech companies
+        </p>
+    </header>
+
+    <!-- Controls -->
+    <div class="controls animate-in">
+        <div class="control-group">
+            <label for="company-select">Company</label>
+            <select id="company-select">
+                <option value="">Select company…</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label for="year-input">Year</label>
+            <input type="number" id="year-input" value="2024" min="2018" max="2026">
+        </div>
+        <button class="btn btn--primary" id="btn-analyze">
+            🔍 Analyze
+        </button>
+        <button class="btn btn--secondary" id="btn-demo">
+            📊 Demo Data
+        </button>
+    </div>
+
+    <!-- Analysis Target -->
+    <div style="text-align:center;margin-bottom:1.5rem;">
+        <span id="analysis-target" style="font-size:1.3rem;font-weight:700;color:var(--text-secondary);"></span>
+    </div>
+
+    <!-- Score Cards -->
+    <div class="scores-grid animate-in delay-1">
+        <div class="score-card score-card--confidence">
+            <div class="score-card__label">Confidence Score</div>
+            <div>
+                <span class="score-card__value" id="confidence-value">0</span>
+                <span class="score-card__unit" id="confidence-value-unit">/100</span>
+            </div>
+        </div>
+        <div class="score-card score-card--transparency">
+            <div class="score-card__label">Transparency Score</div>
+            <div>
+                <span class="score-card__value" id="transparency-value">0</span>
+                <span class="score-card__unit" id="transparency-value-unit">/100</span>
+            </div>
+        </div>
+        <div class="score-card score-card--completeness">
+            <div class="score-card__label">Data Completeness</div>
+            <div>
+                <span class="score-card__value" id="completeness-value">0</span>
+                <span class="score-card__unit" id="completeness-value-unit">%</span>
+            </div>
+        </div>
+        <div class="score-card score-card--risk">
+            <div class="score-card__label">Greenwashing Risk</div>
+            <div>
+                <span class="score-card__value" id="risk-value">—</span>
+            </div>
+            <span class="score-card__badge" id="risk-badge">UNKNOWN</span>
+        </div>
+    </div>
+
+    <!-- Dashboard Grid -->
+    <div id="dashboard-content" class="dashboard-grid">
+
+        <!-- Emissions Breakdown -->
+        <div class="panel animate-in delay-2">
+            <div class="panel__header">
+                <div class="panel__icon panel__icon--green">📈</div>
+                <h2 class="panel__title">Emissions Breakdown (MtCO₂e)</h2>
+            </div>
+            <div id="emissions-bars" class="emissions-bars"></div>
+        </div>
+
+        <!-- Regional Breakdown -->
+        <div class="panel animate-in delay-2">
+            <div class="panel__header">
+                <div class="panel__icon panel__icon--blue">🗺️</div>
+                <h2 class="panel__title">Regional Breakdown</h2>
+            </div>
+            <div id="regional-breakdown"></div>
+        </div>
+
+        <!-- Audit Flags -->
+        <div class="panel animate-in delay-3">
+            <div class="panel__header">
+                <div class="panel__icon panel__icon--red">🚩</div>
+                <h2 class="panel__title">Audit Flags</h2>
+            </div>
+            <div id="audit-flags"></div>
+        </div>
+
+        <!-- Known vs Assumed -->
+        <div class="panel animate-in delay-3">
+            <div class="panel__header">
+                <div class="panel__icon panel__icon--orange">📋</div>
+                <h2 class="panel__title">Known vs Assumed</h2>
+            </div>
+            <div id="known-vs-assumed"></div>
+        </div>
+
+        <!-- Sensitivity Analysis -->
+        <div class="panel animate-in delay-4">
+            <div class="panel__header">
+                <div class="panel__icon panel__icon--cyan">🎛️</div>
+                <h2 class="panel__title">Sensitivity Analysis (±10%)</h2>
+            </div>
+            <div id="sensitivity-grid" class="sensitivity-grid"></div>
+        </div>
+
+        <!-- Scenario Simulation -->
+        <div class="panel animate-in delay-4">
+            <div class="panel__header">
+                <div class="panel__icon panel__icon--purple">🔮</div>
+                <h2 class="panel__title">Scenario Simulation</h2>
+            </div>
+            <div id="scenarios-table"></div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer style="text-align:center;padding:2rem 0;color:var(--text-muted);font-size:0.8rem;">
+        CarbonEmit v1.0 — Multi-Agent Carbon Intelligence System<br>
+        Data sources: Company ESG Reports, IEA, Ember, EPA eGRID, Electricity Maps
+    </footer>
+
+</div>
+
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+{
+  "companies": [
+    {
+      "name": "Google",
+      "legal_name": "Alphabet Inc.",
+      "ticker": "GOOGL",
+      "sector": "Technology",
+      "sustainability_url": "https://sustainability.google/reports/",
+      "sec_cik": "0001652044",
+      "known_data_center_regions": [
+        "Council Bluffs, Iowa, US",
+        "The Dalles, Oregon, US",
+        "Lenoir, North Carolina, US",
+        "Hamina, Finland",
+        "St. Ghislain, Belgium",
+        "Eemshaven, Netherlands",
+        "Changhua County, Taiwan",
+        "Singapore"
+      ],
+      "reported_pue": 1.10,
+      "reported_renewable_pct": 100,
+      "notes": "Claims 100% renewable energy matching since 2017"
+    },
+    {
+      "name": "Microsoft",
+      "legal_name": "Microsoft Corporation",
+      "ticker": "MSFT",
+      "sector": "Technology",
+      "sustainability_url": "https://www.microsoft.com/en-us/corporate-responsibility/sustainability",
+      "sec_cik": "0000789019",
+      "known_data_center_regions": [
+        "Quincy, Washington, US",
+        "San Antonio, Texas, US",
+        "Boydton, Virginia, US",
+        "Dublin, Ireland",
+        "Amsterdam, Netherlands",
+        "Singapore",
+        "Pune, India",
+        "Gavle, Sweden"
+      ],
+      "reported_pue": 1.18,
+      "reported_renewable_pct": 100,
+      "notes": "Committed to carbon negative by 2030"
+    },
+    {
+      "name": "Amazon",
+      "legal_name": "Amazon.com, Inc.",
+      "ticker": "AMZN",
+      "sector": "Technology / E-Commerce",
+      "sustainability_url": "https://sustainability.aboutamazon.com/",
+      "sec_cik": "0001018724",
+      "known_data_center_regions": [
+        "Ashburn, Virginia, US",
+        "Columbus, Ohio, US",
+        "Portland, Oregon, US",
+        "Dublin, Ireland",
+        "Frankfurt, Germany",
+        "Mumbai, India",
+        "Tokyo, Japan",
+        "Sao Paulo, Brazil",
+        "Cape Town, South Africa"
+      ],
+      "reported_pue": 1.20,
+      "reported_renewable_pct": 100,
+      "notes": "Largest corporate purchaser of renewable energy"
+    },
+    {
+      "name": "Meta",
+      "legal_name": "Meta Platforms, Inc.",
+      "ticker": "META",
+      "sector": "Technology",
+      "sustainability_url": "https://sustainability.fb.com/",
+      "sec_cik": "0001326801",
+      "known_data_center_regions": [
+        "Prineville, Oregon, US",
+        "Forest City, North Carolina, US",
+        "Lulea, Sweden",
+        "Clonee, Ireland",
+        "Fort Worth, Texas, US",
+        "Papillion, Nebraska, US",
+        "New Albany, Ohio, US",
+        "Singapore"
+      ],
+      "reported_pue": 1.10,
+      "reported_renewable_pct": 100,
+      "notes": "All operations supported by 100% renewable energy"
+    },
+    {
+      "name": "Apple",
+      "legal_name": "Apple Inc.",
+      "ticker": "AAPL",
+      "sector": "Technology / Consumer Electronics",
+      "sustainability_url": "https://www.apple.com/environment/",
+      "sec_cik": "0000320193",
+      "known_data_center_regions": [
+        "Maiden, North Carolina, US",
+        "Mesa, Arizona, US",
+        "Reno, Nevada, US",
+        "Viborg, Denmark",
+        "Guizhou, China"
+      ],
+      "reported_pue": 1.22,
+      "reported_renewable_pct": 100,
+      "notes": "Claims carbon neutral corporate operations since 2020"
+    }
+  ]
+}

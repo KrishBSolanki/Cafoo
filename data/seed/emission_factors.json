@@ -1,0 +1,53 @@
+{
+  "electricity": {
+    "description": "Emission factor for purchased electricity (Scope 2)",
+    "global_average_gco2_kwh": 436,
+    "source": "IEA World Energy Outlook 2023",
+    "note": "Country/region-specific factors in grid_regions.json"
+  },
+  "natural_gas": {
+    "description": "Scope 1 — on-site combustion",
+    "factor_kgco2_per_mmbtu": 53.06,
+    "factor_kgco2_per_kwh": 0.181,
+    "source": "EPA GHG Emission Factors Hub 2024"
+  },
+  "diesel": {
+    "description": "Scope 1 — backup generators",
+    "factor_kgco2_per_liter": 2.68,
+    "factor_kgco2_per_gallon": 10.16,
+    "source": "EPA GHG Emission Factors Hub 2024"
+  },
+  "refrigerants": {
+    "description": "Scope 1 — cooling system leakage (typical data center)",
+    "typical_gwp_r410a": 2088,
+    "typical_gwp_r134a": 1430,
+    "typical_leakage_rate_pct": 5,
+    "source": "IPCC AR6"
+  },
+  "server_embodied": {
+    "description": "Scope 3 — embodied carbon in server hardware",
+    "typical_kgco2_per_server": 1200,
+    "typical_lifetime_years": 4,
+    "source": "Dell/HP LCA studies, academic research"
+  },
+  "network_equipment": {
+    "description": "Scope 3 — embodied carbon in network gear",
+    "typical_kgco2_per_switch": 300,
+    "source": "Cisco sustainability reports"
+  },
+  "pue_benchmarks": {
+    "best_in_class": 1.05,
+    "hyperscale_average": 1.15,
+    "industry_average": 1.58,
+    "poor": 2.0,
+    "source": "Uptime Institute Global Data Center Survey 2024"
+  },
+  "power_draw_benchmarks": {
+    "description": "Average power per server in kW",
+    "cpu_server_avg_kw": 0.4,
+    "gpu_server_avg_kw": 2.5,
+    "ai_training_server_kw": 6.0,
+    "storage_server_kw": 0.15,
+    "source": "IEA, LBNL data center energy reports"
+  }
+}
