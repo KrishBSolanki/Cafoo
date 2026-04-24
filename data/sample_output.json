@@ -1,0 +1,205 @@
+{
+  "meta": {
+    "run_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "generated_at": "2026-04-24T07:00:00.000000+00:00",
+    "pipeline_version": "2.0.0",
+    "attempts": 2,
+    "stage_timings": {
+      "scout": 3.21,
+      "ingestion": 5.44,
+      "parser": 8.12,
+      "energy": 0.15,
+      "inference": 0.08,
+      "auditor": 0.22,
+      "attempt_1": 17.22,
+      "inference_retry_2": 0.06,
+      "auditor_retry_2": 0.18,
+      "attempt_2": 0.24
+    },
+    "retry_reasons": [
+      "Attempt #1: confidence 58 < threshold 70 (re-targeting: inference)"
+    ],
+    "corrections_applied": [],
+    "recompute_count": 0
+  },
+  "company": "Google",
+  "year": 2024,
+  "emissions": {
+    "scope_1_reported": 0.048,
+    "scope_2_reported": 12.4,
+    "scope_3_reported": 8.75,
+    "scope_2_estimated": 11.8432,
+    "unit": "MtCO2e"
+  },
+  "method": {
+    "energy_gwh": 18300,
+    "pue": 1.1,
+    "grid_intensity_gco2_kwh": 320.5,
+    "renewable_pct": 100
+  },
+  "formula": "Carbon = Energy_MWh × Grid_Intensity × (1 - Renewable%)",
+  "confidence_score": 74.2,
+  "confidence_band": "MEDIUM",
+  "confidence_breakdown": {
+    "composite_score": 74.2,
+    "band": "MEDIUM",
+    "dimensions": [
+      {
+        "name": "data_completeness",
+        "score": 87.5,
+        "weight": 0.35,
+        "weighted_score": 30.6,
+        "details": "7/8 required fields present"
+      },
+      {
+        "name": "source_reliability",
+        "score": 72.0,
+        "weight": 0.25,
+        "weighted_score": 18.0,
+        "details": "Average trust across 4 sources: 0.72"
+      },
+      {
+        "name": "consistency",
+        "score": 95.0,
+        "weight": 0.25,
+        "weighted_score": 23.8,
+        "details": "Excellent agreement: 4.5% discrepancy"
+      },
+      {
+        "name": "recency",
+        "score": 95.0,
+        "weight": 0.15,
+        "weighted_score": 14.3,
+        "details": "Data from 2024 (current/recent year)"
+      }
+    ],
+    "penalties": [
+      {
+        "reason": "1 critical audit flag(s)",
+        "penalty": 8
+      }
+    ]
+  },
+  "transparency_score": 72,
+  "data_completeness": 75.0,
+  "greenwashing_risk": "medium",
+  "assumptions": [
+    "renewable_pct from company profile: 100",
+    "Energy distributed equally across data centers",
+    "Grid intensity from Ember/IEA static seed data"
+  ],
+  "audit_flags": [
+    {
+      "code": "100PCT_RENEWABLE_CLAIM",
+      "severity": "warning",
+      "message": "Company claims 100% renewable energy — requires verification"
+    },
+    {
+      "code": "RENEWABLE_GRID_MISMATCH",
+      "severity": "warning",
+      "message": "Grid intensity (321 gCO2/kWh) conflicts with 100% renewable claim"
+    },
+    {
+      "code": "MISSING_SCOPE_3_EMISSIONS",
+      "severity": "warning",
+      "message": "Scope 3 Emissions not fully available"
+    }
+  ],
+  "data_sources": [
+    "https://sustainability.google/reports/google-2024-environmental-report.pdf",
+    "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001652044"
+  ],
+  "sensitivity": {
+    "pue_+10%": 9.8,
+    "grid_intensity_+10%": 10.1,
+    "renewable_pct_+10%": -8.5,
+    "power_draw_kw_+10%": 0.0
+  },
+  "scenarios": [
+    {
+      "name": "No Renewables",
+      "description": "What if 0% renewable energy",
+      "emissions_mtco2e": 5.8572,
+      "delta_pct": 0.0
+    },
+    {
+      "name": "100% Renewable",
+      "description": "What if 100% renewable energy",
+      "emissions_mtco2e": 0.0,
+      "delta_pct": -100.0
+    },
+    {
+      "name": "Worst Case PUE",
+      "description": "PUE at 1.6 (industry poor)",
+      "emissions_mtco2e": 8.5129,
+      "delta_pct": 45.3
+    },
+    {
+      "name": "Best Case PUE",
+      "description": "PUE at 1.05 (best in class)",
+      "emissions_mtco2e": 5.5893,
+      "delta_pct": -4.6
+    }
+  ],
+  "regional_breakdown": {
+    "Council Bluffs, Iowa": 2.14,
+    "The Dalles, Oregon": 0.82,
+    "Lenoir, North Carolina": 1.49,
+    "Hamina, Finland": 0.26,
+    "St. Ghislain, Belgium": 0.58,
+    "Eemshaven, Netherlands": 0.97,
+    "Changhua County, Taiwan": 1.87,
+    "Singapore": 1.52
+  },
+  "industry_benchmark": {
+    "industry_type": "hyperscale_tech",
+    "description": "Large cloud/tech companies (Google, Microsoft, Amazon, Meta)",
+    "scope_2_range": [3.0, 30.0],
+    "estimated_mtco2e": 11.8432,
+    "position": "within_range",
+    "source": "CDP, Company Reports, IEA Data Centre Energy Report 2024"
+  },
+  "known_vs_assumed": {
+    "known_facts": [
+      "Reported Scope 1: 0.048 MtCO2e",
+      "Reported Scope 2: 12.4 MtCO2e",
+      "PUE: 1.10 (from sustainability report)",
+      "Renewable: 100% (claimed)"
+    ],
+    "assumptions": [
+      "Energy distributed equally across data centers",
+      "Grid intensity from Ember/IEA static seed data",
+      "renewable_pct from company profile: 100"
+    ],
+    "data_gaps": [
+      "Missing region-level energy breakdown",
+      "Scope 3 emissions incomplete"
+    ]
+  },
+  "yoy_trend": {
+    "2022": 10.5,
+    "2023": 11.2,
+    "2024": 11.84
+  },
+  "source_conflicts": [
+    {
+      "metric": "scope_2",
+      "source_a": "https://sustainability.google/report.pdf",
+      "value_a": 12.4,
+      "source_b": "https://sec.gov/filing.pdf",
+      "value_b": 12.1,
+      "winner": "https://sustainability.google/report.pdf"
+    }
+  ],
+  "normalization_log": [
+    {
+      "field": "scope_2",
+      "original": "12400000 tCO2e",
+      "normalized": "12.4 MtCO2e",
+      "factor": 1e-06
+    }
+  ],
+  "warnings": [
+    "Attempt #1: confidence 58 < threshold 70 (re-targeting: inference)"
+  ]
+}

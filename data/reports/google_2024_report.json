@@ -1,0 +1,245 @@
+{
+  "meta": {
+    "run_id": "813c52d0-2e2c-4944-9aee-ac76ace4c3c8",
+    "generated_at": "2026-04-24T07:16:14.904884+00:00",
+    "pipeline_version": "2.0.0",
+    "attempts": 3,
+    "stage_timings": {
+      "scout": 0.0,
+      "ingestion": 0.0,
+      "parser": 0.0,
+      "energy": 0.0,
+      "inference": 0.0,
+      "auditor": 0.0,
+      "attempt_1": 0.0,
+      "scout_retry_2": 0.0,
+      "ingestion_retry_2": 0.0,
+      "parser_retry_2": 0.0,
+      "energy_retry_2": 0.01,
+      "inference_retry_2": 0.0,
+      "auditor_retry_2": 0.0,
+      "attempt_2": 0.01,
+      "scout_retry_3": 0.0,
+      "ingestion_retry_3": 0.0,
+      "parser_retry_3": 0.0,
+      "energy_retry_3": 0.0,
+      "inference_retry_3": 0.0,
+      "auditor_retry_3": 0.0,
+      "attempt_3": 0.0
+    },
+    "retry_reasons": [
+      "Attempt #1: confidence 39 < threshold 70 (re-targeting: scout)",
+      "Attempt #2: confidence 39 < threshold 70 (re-targeting: scout)"
+    ],
+    "corrections_applied": [],
+    "recompute_count": 0
+  },
+  "company": "Google",
+  "year": 2024,
+  "emissions": {
+    "scope_1_reported": null,
+    "scope_2_reported": null,
+    "scope_3_reported": null,
+    "scope_2_estimated": 2.2,
+    "unit": "MtCO2e"
+  },
+  "method": {
+    "energy_gwh": 27500.0,
+    "pue": 1.1,
+    "grid_intensity_gco2_kwh": 266.67,
+    "renewable_pct": 100
+  },
+  "formula": "Carbon = Energy_MWh \u00d7 Grid_Intensity \u00d7 (1 - Renewable%)",
+  "confidence_score": 39.0,
+  "confidence_band": "LOW",
+  "confidence_breakdown": {
+    "composite_score": 39.0,
+    "band": "LOW",
+    "dimensions": [
+      {
+        "name": "data_completeness",
+        "score": 50.0,
+        "weight": 0.35,
+        "weighted_score": 17.5,
+        "details": "4/8 required fields present"
+      },
+      {
+        "name": "source_reliability",
+        "score": 60.0,
+        "weight": 0.25,
+        "weighted_score": 15.0,
+        "details": "Average trust across 2 sources: 0.60"
+      },
+      {
+        "name": "consistency",
+        "score": 50,
+        "weight": 0.25,
+        "weighted_score": 12.5,
+        "details": "No reported-vs-estimated comparison available"
+      },
+      {
+        "name": "recency",
+        "score": 80,
+        "weight": 0.15,
+        "weighted_score": 12.0,
+        "details": "Data from 2024 (2 years old)"
+      }
+    ],
+    "penalties": [
+      {
+        "reason": "1 critical audit flag(s)",
+        "penalty": 8
+      },
+      {
+        "reason": "Anomaly detected: SUSPICIOUSLY_LOW",
+        "penalty": 10
+      }
+    ]
+  },
+  "transparency_score": 30.0,
+  "data_completeness": 50.0,
+  "greenwashing_risk": "high",
+  "assumptions": [
+    "PUE (1.1) taken from seed data",
+    "Renewable % (100%) taken from seed data",
+    "Energy usage estimated as midpoint of industry range: 27500 GWh",
+    "Self-correction: reduced renewable% from 100 to 70 (emissions were below baseline)",
+    "PUE (1.1) taken from seed data",
+    "Renewable % (100%) taken from seed data",
+    "Energy usage estimated as midpoint of industry range: 27500 GWh",
+    "Self-correction: reduced renewable% from 100 to 70 (emissions were below baseline)",
+    "PUE (1.1) taken from seed data",
+    "Renewable % (100%) taken from seed data",
+    "Energy usage estimated as midpoint of industry range: 27500 GWh",
+    "Self-correction: reduced renewable% from 100 to 70 (emissions were below baseline)"
+  ],
+  "audit_flags": [
+    {
+      "code": "100PCT_RENEWABLE_CLAIM",
+      "severity": "warning",
+      "message": "Company claims 100% renewable energy \u2014 requires verification"
+    },
+    {
+      "code": "RENEWABLE_GRID_MISMATCH",
+      "severity": "warning",
+      "message": "Grid intensity (267 gCO2/kWh) conflicts with 100% renewable claim"
+    },
+    {
+      "code": "EMISSIONS_BELOW_BASELINE",
+      "severity": "critical",
+      "message": "Estimated emissions far below industry baseline"
+    },
+    {
+      "code": "MISSING_SCOPE_1_EMISSIONS",
+      "severity": "warning",
+      "message": "Scope 1 Emissions not available"
+    },
+    {
+      "code": "MISSING_SCOPE_2_EMISSIONS",
+      "severity": "warning",
+      "message": "Scope 2 Emissions not available"
+    },
+    {
+      "code": "MISSING_SCOPE_3_EMISSIONS",
+      "severity": "warning",
+      "message": "Scope 3 Emissions not available"
+    }
+  ],
+  "data_sources": [],
+  "sensitivity": {
+    "pue_+10%": 0.0,
+    "grid_intensity_+10%": 10.0,
+    "renewable_pct_+10%": -23.33,
+    "power_draw_kw_+10%": 0.0
+  },
+  "scenarios": [
+    {
+      "name": "No Renewables",
+      "description": "What if 0% renewable energy",
+      "emissions_mtco2e": 7.3334,
+      "delta_pct": 233.33
+    },
+    {
+      "name": "100% Renewable",
+      "description": "What if 100% renewable energy",
+      "emissions_mtco2e": 0.0,
+      "delta_pct": -100.0
+    },
+    {
+      "name": "Worst Case PUE",
+      "description": "PUE at 1.6 (industry poor)",
+      "emissions_mtco2e": 2.2,
+      "delta_pct": 0.0
+    },
+    {
+      "name": "Best Case PUE",
+      "description": "PUE at 1.05 (best in class)",
+      "emissions_mtco2e": 2.2,
+      "delta_pct": 0.0
+    }
+  ],
+  "regional_breakdown": {
+    "Council Bluffs, Iowa, US": 0.0,
+    "The Dalles, Oregon, US": 0.0,
+    "Hamina, Finland": 0.0
+  },
+  "industry_benchmark": {
+    "industry_type": "hyperscale_tech",
+    "description": "Large cloud/tech companies (Google, Microsoft, Amazon, Meta)",
+    "scope_2_range": [
+      3.0,
+      30.0
+    ],
+    "estimated_mtco2e": 2.2,
+    "position": "below_range",
+    "source": "CDP, Company Reports, IEA Data Centre Energy Report 2024"
+  },
+  "known_vs_assumed": {
+    "known_facts": [],
+    "assumptions": [
+      "PUE (1.1) taken from seed data",
+      "Renewable % (100%) taken from seed data",
+      "Energy usage estimated as midpoint of industry range: 27500 GWh",
+      "Self-correction: reduced renewable% from 100 to 70 (emissions were below baseline)",
+      "PUE (1.1) taken from seed data",
+      "Renewable % (100%) taken from seed data",
+      "Energy usage estimated as midpoint of industry range: 27500 GWh",
+      "Self-correction: reduced renewable% from 100 to 70 (emissions were below baseline)",
+      "PUE (1.1) taken from seed data",
+      "Renewable % (100%) taken from seed data",
+      "Energy usage estimated as midpoint of industry range: 27500 GWh",
+      "Self-correction: reduced renewable% from 100 to 70 (emissions were below baseline)"
+    ],
+    "data_gaps": [
+      "No reported emissions to compare against",
+      "Missing scope 1 data",
+      "Missing scope 2 data",
+      "Missing scope 3 data"
+    ]
+  },
+  "yoy_trend": {
+    "2024": 2.2
+  },
+  "source_conflicts": [],
+  "normalization_log": [],
+  "warnings": [
+    "Missing scope_1 emissions data",
+    "Missing scope_2 emissions data",
+    "Missing scope_3 emissions data",
+    "Energy usage not found in reports \u2014 using industry baseline estimate",
+    "Estimated emissions (0.00 MtCO2e) are far below industry baseline (5.0-25.0 MtCO2e)",
+    "Attempt #1: confidence 39 < threshold 70 (re-targeting: scout)",
+    "Missing scope_1 emissions data",
+    "Missing scope_2 emissions data",
+    "Missing scope_3 emissions data",
+    "Energy usage not found in reports \u2014 using industry baseline estimate",
+    "Estimated emissions (0.00 MtCO2e) are far below industry baseline (5.0-25.0 MtCO2e)",
+    "Attempt #2: confidence 39 < threshold 70 (re-targeting: scout)",
+    "Missing scope_1 emissions data",
+    "Missing scope_2 emissions data",
+    "Missing scope_3 emissions data",
+    "Energy usage not found in reports \u2014 using industry baseline estimate",
+    "Estimated emissions (0.00 MtCO2e) are far below industry baseline (5.0-25.0 MtCO2e)",
+    "Max retries reached \u2014 accepting result with current confidence"
+  ]
+}

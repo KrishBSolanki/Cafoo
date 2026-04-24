@@ -35,7 +35,7 @@ class AuditResult(BaseModel):
 
     # Discrepancy analysis
     discrepancy_score: float = Field(default=0.0, ge=0.0)
-    reported_vs_estimated: dict[str, dict] = Field(default_factory=dict)
+    reported_vs_estimated: dict = Field(default_factory=dict)
 
     # Flags
     flags: list[AuditFlag] = Field(default_factory=list)

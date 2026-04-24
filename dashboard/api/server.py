@@ -210,6 +210,62 @@ async def demo_data():
     })
 
 
+# Singleton orchestrator for run status tracking
+_orchestrator_instance = None
+
+
+def _get_orchestrator():
+    global _orchestrator_instance
+    if _orchestrator_instance is None:
+        from core.orchestrator import Orchestrator
+        _orchestrator_instance = Orchestrator()
+    return _orchestrator_instance
+
+
+@app.get("/api/runs")
+async def get_active_runs():
+    """Get status of all active pipeline runs."""
+    try:
+        orch = _get_orchestrator()
+        return {"runs": orch.get_active_runs()}
+    except Exception:
+        return {"runs": []}
+
+
+@app.get("/api/runs/{run_id}")
+async def get_run_status(run_id: str):
+    """Get status of a specific pipeline run."""
+    orch = _get_orchestrator()
+    state = orch.get_run_state(run_id)
+    if not state:
+        raise HTTPException(status_code=404, detail="Run not found or completed")
+    return JSONResponse(content=state)
+
+
+@app.get("/api/sample-output")
+async def sample_output():
+    """Return sample pipeline output for reference."""
+    sample_path = PROJECT_ROOT / "data" / "sample_output.json"
+    if sample_path.exists():
+        with open(sample_path, "r", encoding="utf-8") as f:
+            return JSONResponse(content=json.load(f))
+    raise HTTPException(status_code=404, detail="Sample output not found")
+
+
+@app.get("/api/health")
+async def health_check():
+    """Health check endpoint."""
+    return {
+        "status": "healthy",
+        "version": "2.0.0",
+        "components": {
+            "memory": "ok",
+            "message_bus": "ok",
+            "agents": ["scout", "parser", "energy", "inference", "auditor"],
+        },
+    }
+
+
 def _load_companies() -> list[dict]:
     config_path = CONFIG_DIR / "companies.json"
     if not config_path.exists():

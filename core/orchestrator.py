@@ -7,6 +7,7 @@ Responsibilities:
 - FEEDBACK LOOP: IF confidence < threshold OR anomaly_detected
   → re-trigger targeted stages (based on failure diagnosis)
 - Maintain RUN STATE: run_id, stage tracking, retries count
+- Self-correction: if emissions unrealistic → trigger recompute
 - Produce final standardised output report
 """
 
@@ -53,7 +54,7 @@ class PipelineStage(str, Enum):
 
 
 class RunState:
-    """Tracks the state of a single pipeline run."""
+    """Tracks the full state of a single pipeline run."""
 
     def __init__(self, run_id: str, company: str, year: int):
         self.run_id = run_id
@@ -74,6 +75,10 @@ class RunState:
         self.low_confidence = False
         self.confidence_score: float = 0.0
 
+        # Self-correction tracking
+        self.corrections_applied: list[dict] = []
+        self.recompute_count: int = 0
+
     def enter_stage(self, stage: PipelineStage) -> None:
         self.stage = stage
         self.stage_history.append({
@@ -81,6 +86,21 @@ class RunState:
             "attempt": self.attempt,
             "timestamp": datetime.now(timezone.utc).isoformat(),
         })
+
+    def record_correction(self, stage: str, reason: str, details: dict) -> None:
+        """Record a self-correction event."""
+        self.recompute_count += 1
+        self.corrections_applied.append({
+            "stage": stage,
+            "reason": reason,
+            "details": details,
+            "attempt": self.attempt,
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+        })
+
+    @property
+    def elapsed_seconds(self) -> float:
+        return (datetime.now(timezone.utc) - self.started_at).total_seconds()
 
     def to_dict(self) -> dict:
         return {
@@ -91,9 +111,12 @@ class RunState:
             "attempt": self.attempt,
             "max_retries": self.max_retries,
             "started_at": self.started_at.isoformat(),
+            "elapsed_seconds": round(self.elapsed_seconds, 2),
             "stage_history": self.stage_history,
             "retry_reasons": self.retry_reasons,
             "stage_timings": self.stage_timings,
+            "corrections_applied": self.corrections_applied,
+            "recompute_count": self.recompute_count,
         }
 
 
@@ -223,6 +246,31 @@ class Orchestrator:
                 elapsed = time.monotonic() - attempt_start
                 state.stage_timings[f"attempt_{attempt}"] = round(elapsed, 2)
 
+                # ── Orchestrator-level confidence validation ──────
+                # Double-check confidence via engine (independent of auditor)
+                confidence_result = self.confidence_engine.compute(context)
+                context["final_confidence"] = confidence_result.composite_score
+                context["confidence_band"] = confidence_result.band.value
+                context["audit_passed"] = (
+                    confidence_result.composite_score >= settings.MIN_CONFIDENCE_THRESHOLD
+                )
+
+                # ── Self-correction: unrealistic emissions check ──
+                if not context.get("_self_corrected"):
+                    correction = self._check_emissions_sanity(context, state)
+                    if correction:
+                        context.update(correction)
+                        # Force re-run from inference if corrected
+                        if state.attempt < max_retries:
+                            state.retry_requested = True
+                            state.retry_target_stage = "inference"
+                            context["_self_corrected"] = True
+                            state.record_correction(
+                                "inference",
+                                correction.get("correction_reason", "emissions sanity check"),
+                                correction,
+                            )
+
                 # Check if audit passed
                 if context.get("audit_passed", False):
                     logger.info("pipeline_passed", attempt=attempt,
@@ -283,6 +331,14 @@ class Orchestrator:
 
         # Save to file
         self._save_report(final_report, company, year)
+
+        # Store temporal data for future YoY comparisons
+        est_scope2 = context.get("inference", {}).get("estimated_scope_2_mtco2e")
+        if est_scope2:
+            self.memory.store_temporal(
+                company, year, "scope_2_estimated",
+                est_scope2, "MtCO2e", "orchestrator_final"
+            )
 
         # Clean up active run
         self._active_runs.pop(run_id, None)
@@ -371,6 +427,21 @@ class Orchestrator:
         except ValueError:
             start_idx = 0  # Fall back to full re-run
 
+        # Log the retry decision
+        self.memory.log_decision(
+            state.run_id, "orchestrator",
+            f"targeted_retry_from_{target}",
+            reasoning=f"Re-running pipeline from '{target}' stage onwards "
+                      f"(attempt {state.attempt}/{state.max_retries}). "
+                      f"Previous confidence: {state.confidence_score:.0f}",
+            inputs={
+                "target_stage": target,
+                "retry_reasons": state.retry_reasons[-1:],
+                "anomaly_detected": state.anomaly_detected,
+                "low_confidence": state.low_confidence,
+            },
+        )
+
         # Execute from target stage onwards
         for stage_name in stage_order[start_idx:]:
             stage_enum = PipelineStage(stage_name)
@@ -389,6 +460,39 @@ class Orchestrator:
 
         return context
 
+    def _check_emissions_sanity(self, context: dict, state: RunState) -> dict | None:
+        """
+        Orchestrator-level self-correction: check if final emissions
+        are within a plausible range. If not, flag for recompute.
+        """
+        inference = context.get("inference", {})
+        estimated = inference.get("estimated_scope_2_mtco2e", 0)
+
+        if estimated <= 0:
+            return None
+
+        # Check against extreme bounds (any company emitting > 500 MtCO2e
+        # or < 0.0001 MtCO2e from data centers is almost certainly wrong)
+        if estimated > 500:
+            logger.warning("emissions_sanity_fail_high", estimated=estimated)
+            return {
+                "correction_reason": f"Estimated {estimated:.2f} MtCO2e exceeds plausible maximum (500)",
+                "warnings": context.get("warnings", []) + [
+                    f"Self-correction: {estimated:.2f} MtCO2e is implausibly high"
+                ],
+            }
+
+        if estimated < 0.0001:
+            logger.warning("emissions_sanity_fail_low", estimated=estimated)
+            return {
+                "correction_reason": f"Estimated {estimated:.6f} MtCO2e is implausibly low",
+                "warnings": context.get("warnings", []) + [
+                    f"Self-correction: {estimated:.6f} MtCO2e is implausibly low"
+                ],
+            }
+
+        return None
+
     def _build_report(self, context: dict, run_id: str, state: RunState) -> dict:
         """Build the final structured JSON report with standardised output."""
         inference = context.get("inference", {})
@@ -403,6 +507,8 @@ class Orchestrator:
                 "attempts": state.attempt,
                 "stage_timings": state.stage_timings,
                 "retry_reasons": state.retry_reasons,
+                "corrections_applied": state.corrections_applied,
+                "recompute_count": state.recompute_count,
             },
             # ── Standardised Output (Phase 7) ─────────────────────
             "company": context["company"],
@@ -480,7 +586,18 @@ class Orchestrator:
                 })
         return results
 
-    # ── Feedback Loop Handlers ─────────────────────────────────────
+    # ── Run Status API ─────────────────────────────────────────
+
+    def get_active_runs(self) -> list[dict]:
+        """Get status of all active pipeline runs."""
+        return [state.to_dict() for state in self._active_runs.values()]
+
+    def get_run_state(self, run_id: str) -> dict | None:
+        """Get status of a specific run."""
+        state = self._active_runs.get(run_id)
+        return state.to_dict() if state else None
+
+    # ── Feedback Loop Handlers ─────────────────────────────────
 
     async def _on_low_confidence(self, message: Message) -> None:
         """Handle low confidence feedback from Auditor — triggers targeted retry."""
@@ -519,9 +636,20 @@ class Orchestrator:
 
     async def _on_data_conflict(self, message: Message) -> None:
         """Handle data source conflict — logged for audit trail."""
+        run_id = message.correlation_id
+        conflicts = message.payload.get("conflicts", [])
+
         logger.info("data_conflict_received",
-                    conflicts=len(message.payload.get("conflicts", [])),
-                    run_id=message.correlation_id)
+                    conflicts=len(conflicts),
+                    run_id=run_id)
+
+        # Log the conflict resolution decision
+        if run_id:
+            self.memory.log_decision(
+                run_id, "orchestrator", "data_conflict_acknowledged",
+                reasoning=f"{len(conflicts)} source conflict(s) detected and resolved by trust ranking",
+                inputs={"conflict_count": len(conflicts)},
+            )
 
     async def _on_greenwashing(self, message: Message) -> None:
         """Handle greenwashing flag — may trigger deeper investigation."""
@@ -537,3 +665,10 @@ class Orchestrator:
             if not state.retry_requested:
                 state.retry_requested = True
                 state.retry_target_stage = "scout"
+
+                self.memory.log_decision(
+                    run_id, "orchestrator", "greenwashing_reinvestigation",
+                    reasoning=f"High greenwashing risk detected — re-triggering scout "
+                              f"for deeper source investigation",
+                    inputs={"risk_level": risk},
+                )
